@@ -25,11 +25,11 @@ body.demo{background:linear-gradient(#8fdcfb,#cfeffd 60%,#f3d79b 60%)}
 .bubble.on{opacity:1}
 .bar{position:absolute;left:0;right:0;bottom:0;padding:0 12px max(12px,env(safe-area-inset-bottom));display:none;flex-direction:column;gap:10px;max-width:720px;margin:0 auto}
 .tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.tool{font:11px "Press Start 2P",monospace;background:rgba(42,15,69,.85);color:#fff;border:0;border-radius:999px;min-height:46px;padding:0 16px;cursor:pointer}
+.tool{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;font:11px/1 "Press Start 2P",monospace;background:rgba(42,15,69,.85);color:#fff;border:0;border-radius:999px;min-height:46px;padding:0 16px;cursor:pointer}
 .tool.main{background:var(--y);color:var(--vd);box-shadow:0 4px 0 #b8901a}
 .tool:focus-visible,.game:focus-visible,.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.game{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--v);color:#fff;border-radius:16px;padding:10px 14px;min-height:64px;box-shadow:0 5px 0 #3a1670}
+.game{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;text-decoration:none;background:var(--v);color:#fff;border-radius:16px;padding:10px 14px;min-height:64px;box-shadow:0 5px 0 #3a1670}
 .game b{font:11px/1.5 "Press Start 2P",monospace;color:var(--y)}
 .game span{font-size:14px;line-height:1.25}
 .game.alt{background:var(--o);box-shadow:0 5px 0 #b34f00}.game.alt b{color:#fff}
@@ -165,6 +165,7 @@ const party = new THREE.Group(); party.visible = false; scene.add(party);
 const sun = new THREE.DirectionalLight('#fff4d6', .8);
 sun.position.set(2, 6, 3); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024);
 party.add(sun); sun.target = party;
+party.position.set(0, -.12, -2.6);
 const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity:.28 }));
 shadowPlane.rotation.x = -Math.PI/2; shadowPlane.position.y = -.95; shadowPlane.receiveShadow = true; party.add(shadowPlane);
 const chars = [
@@ -253,7 +254,7 @@ async function startCamera(demo){
     addEventListener('deviceorientation', onOrient);
   } else document.body.classList.add('demo');
   mode = demo ? 'demo' : 'cam';
-  setPartyScale(.4); party.position.set(0, -.6, -2.6); party.rotation.set(0,0,0); party.visible = true; placed = true;
+  setPartyScale(.4); party.position.set(0, -.12, -2.6); party.rotation.set(0,0,0); party.visible = true; placed = true;
   showUI(); $('snapBtn').style.display = 'inline-flex';
   hint('Tocalos para saludar · pellizcá para agrandar');
   setTimeout(() => greet(chars[0]), 500); setTimeout(() => greet(chars[1]), 1500);
